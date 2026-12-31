@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bavitha Beauty Hub | Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+{% include "navbar.html" %}
+<main>
+<h1>Dashboard</h1>
+<form class="filter"><label for="m">Select month</label><input id="m" type="month" name="month" value="{{ selected }}" required><input type="hidden" name="year" value="{{ picked_year }}"><button>View month</button></form>
+<h2>{{ monthname }} {{ year }}</h2>
+<div class="stats">
+<div class="stat"><span>Revenue</span><p>₹{{ month.revenue }}</p></div><div class="stat"><span>Expenses</span><p>₹{{ month.expense }}</p></div><div class="stat"><span>Profit</span><p class="{% if month.profit < 0 %}loss{% endif %}">₹{{ month.profit }}</p></div><div class="stat"><span>Services done</span><p>{{ month.count }}</p></div>
+</div>
+<h2>Year {{ picked_year }}</h2>
+<form class="filter"><label for="y">Select year</label><input id="y" type="number" name="year" min="2000" max="2100" value="{{ picked_year }}" required><input type="hidden" name="month" value="{{ selected }}"><button>View year</button></form><br>
+<div class="stats">
+<div class="stat"><span>Revenue</span><p>₹{{ yr.revenue }}</p></div><div class="stat"><span>Expenses</span><p>₹{{ yr.expense }}</p></div><div class="stat"><span>Profit</span><p class="{% if yr.profit < 0 %}loss{% endif %}">₹{{ yr.profit }}</p></div><div class="stat"><span>Services done</span><p>{{ yr.count }}</p></div>
+</div>
+<h2>All time</h2>
+<div class="stats">
+<div class="stat"><span>Revenue</span><p>₹{{ total.revenue }}</p></div><div class="stat"><span>Expenses</span><p>₹{{ total.expense }}</p></div><div class="stat"><span>Profit</span><p class="{% if total.profit < 0 %}loss{% endif %}">₹{{ total.profit }}</p></div><div class="stat"><span>Services done</span><p>{{ total.count }}</p></div>
+</div>
+<h2>Top service in {{ monthname }} {{ year }}</h2>
+{% if top %}<div class="stat"><span>{{ top.service_type }}</span><p>₹{{ top.service_amount }}</p><span>{{ top.coustmer_name }}, {{ top.date|date:"d-m-Y" }}</span></div>
+{% else %}<p>No services in this month. <a href="{% url 'addserviceurl' %}">Add a service</a></p>{% endif %}
+</main>
+</body>
+</html>

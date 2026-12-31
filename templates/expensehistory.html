@@ -1,0 +1,58 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense History - Bavitha Beauty Hub</title>
+    <link rel="stylesheet" href="{% static 'css/servicehistory.css' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    {% include "navbar.html" %}
+
+
+    <main class="container">
+<h1>Expense History</h1>
+<p class="subtitle">Track your expense records and spending.</p>
+<section class="revenue-cards">
+<div class="revenue-card">
+<h3>{{ monthname }} Month Expenses</h3>
+<h2>₹ {{ monthexpense }}</h2>
+<p>Money spent during {{ monthname }}</p>
+<form method="GET">
+<label for="month">Select Month</label>
+<input type="month" id="month" name="month" value="{{ request.GET.month }}"  required>
+<input type="hidden" name="year" value="{{ year }}">
+<button type="submit">View Month</button>
+</form>
+</div>
+<div class="revenue-card">
+<h3>{{ year }} Expenses</h3>
+<h2>₹ {{ yearexpense }}</h2>
+<p>Money spent during {{ year }}</p>
+<form method="GET">
+<label for="year">Select Year</label>
+<input type="number" id="year" name="year" value="{{ year }}" min="2000" max="2100" required>
+<input type="hidden" name="month" value="{{ request.GET.month }}">
+<button type="submit">View Year</button>
+</form>
+</div>
+</section>
+<section class="history-section">
+<h2>{{ monthname }} Month Expenses</h2>
+<div class="table-container">
+<table>
+<thead><tr><th>S.No</th><th>Spending Cause</th><th>Amount</th><th>Date</th></tr></thead>
+<tbody>
+{% for expense in monthobj %}<tr><td>{{ forloop.counter }}</td><td>{{ expense.exp_cause }}</td><td>₹ {{ expense.exp_price }}</td><td>{{ expense.date|date:"d-m-Y" }}</td></tr>
+{% empty %}<tr><td colspan="4">No expenses in the {{ monthname }} month.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+</main></body>
+</html>

@@ -1,0 +1,119 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bavitha Beauty Hub | Service History</title>
+    <link rel="stylesheet" href="{% static 'css/servicehistory.css' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+
+    {% include "navbar.html" %}
+
+    <main class="container">
+
+        <h1>Service History</h1>
+        <p class="subtitle">Track your service records and revenue.</p>
+
+        <!-- Revenue Cards -->
+        <section class="revenue-cards">
+
+            <div class="revenue-card">
+    <h3>{{monthname}} Month Revenue</h3>
+
+    <h2>₹ {{ monthrevenue }}</h2>
+
+    <p>Revenue generated during the {{monthname}}</p>
+
+    <form method="GET" action="">
+        <label for="month">Select Month</label>
+
+        <input
+            type="month"
+            id="month"
+            name="month"
+            value="{{ selected_month }}"
+            required
+        >
+        <button type="submit">View Month</button>
+    </form>
+</div>
+
+            <div class="revenue-card">
+    <h3>{{year}} Revenue</h3>
+
+    <h2>₹ {{ yearrevenue }}</h2>
+
+    <p>Revenue generated during {{year}}</p>
+
+    <form method="GET" action="">
+        <label for="year">Select Year</label>
+
+        <input
+            type="number"
+            id="year"
+            name="year"
+            min="2000"
+            max="2100"
+            value="{{ selected_year }}"
+            required
+        >
+
+        <input
+            type="hidden"
+            name="month"
+            value="{{ selected_month }}"
+        >
+
+        <button type="submit">View Year</button>
+    </form>
+</div>
+
+        </section>
+
+        <!-- Monthly Service Records -->
+        <section class="history-section">
+
+            <h2>{{monthname}} Month Services</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service No</th>
+                            <th>Coustmer Name</th>
+                            <th>Mobile Number</th>
+                            <th>Service Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% if monthobj.exists %}
+                        {% for service in monthobj %}
+                        <tr>
+                            <td>{{ service.service_no }}</td>
+                            <td>{{ service.coustmer_name }}</td>
+                            <td>{{ service.coustmer_mobile }}</td>
+                            <td>{{ service.service_type }}</td>
+                            <td>₹ {{ service.service_amount }}</td>
+                            <td>{{ service.date|date:"d-m-Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <h3>No services in the {{monthname}} month.</h3>
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+</main>
+
+</body>
+</html>

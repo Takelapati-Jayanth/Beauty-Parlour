@@ -1,0 +1,118 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf5;
+    color: #39232c;
+}
+
+.navbar {
+    background: #4b172c;
+    min-height: 80px;
+    padding: 15px 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e5c18b;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right span {
+    color: #e5c18b;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-right a:hover {
+    color: #e5c18b;
+}
+
+.container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.selection-card {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #eadfdc;
+    box-shadow: 0 5px 20px rgba(75, 23, 44, 0.08);
+    text-align: center;
+}
+
+.selection-card h1 {
+    color: #4b172c;
+    margin-bottom: 12px;
+}
+
+.selection-card p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.selection-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.selection-card label {
+    font-weight: bold;
+    color: #4b172c;
+}
+
+.selection-card input {
+    padding: 13px;
+    border: 1px solid #d8c4c4;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.selection-card input:focus {
+    outline: none;
+    border-color: #c49a5a;
+}
+
+.selection-card button {
+    padding: 14px;
+    background: #4b172c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.selection-card button:hover {
+    background: #68233e;
+}

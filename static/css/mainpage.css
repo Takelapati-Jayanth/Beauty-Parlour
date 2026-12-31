@@ -1,0 +1,253 @@
+
+/* ==============================
+   GENERAL STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #fffaf5;
+    color: #39232c;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+============================== */
+
+.navbar {
+    width: 100%;
+    min-height: 80px;
+    background-color: #4b172c;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 45px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* BEAUTY PARLOUR LOGO */
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #e5c18b;
+}
+
+
+/* RIGHT SIDE NAVIGATION */
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.welcome-user {
+    color: #e5c18b;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #e5c18b;
+}
+
+
+/* LOGOUT BUTTON */
+
+.logout-btn {
+    background-color: #e5c18b;
+    color: #4b172c;
+
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #fffaf5;
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   MAIN DASHBOARD CONTAINER
+============================== */
+
+.main-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 55px auto;
+}
+
+
+/* DASHBOARD HEADING */
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    color: #4b172c;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #806b72;
+    font-size: 16px;
+}
+
+
+/* ==============================
+   DASHBOARD CARDS
+============================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* INDIVIDUAL CARD */
+
+.card {
+    background-color: #ffffff;
+
+    padding: 30px 25px;
+    min-height: 235px;
+
+    border-radius: 12px;
+    border: 1px solid #eadfdc;
+
+    text-decoration: none;
+    color: inherit;
+
+    box-shadow: 0 4px 15px rgba(75, 23, 44, 0.06);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+/* CARD HOVER EFFECT */
+
+.card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 10px 25px rgba(75, 23, 44, 0.13);
+
+    border-color: #e5c18b;
+}
+
+
+/* CARD ICON */
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+
+/* CARD TITLE */
+
+.card h2 {
+    color: #4b172c;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+
+/* CARD DESCRIPTION */
+
+.card p {
+    color: #806b72;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+
+/* CARD LINK TEXT */
+
+.card-link {
+    color: #a36d35;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .nav-right {
+        gap: 15px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .main-container {
+        margin: 35px auto;
+    }
+}

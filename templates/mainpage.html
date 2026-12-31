@@ -1,0 +1,75 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bavitha Beauty Hub | Home</title>
+
+    <link rel="stylesheet" href="{% static 'css/mainpage.css' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+
+<body>
+
+    {% include "navbar.html" %}
+
+
+    <main class="main-container">
+
+        <div class="heading">
+            <h1>Welcome to Bavitha Beauty Hub</h1>
+            <p>Manage your beauty parlour operations in one place.</p>
+        </div>
+
+
+        <div class="dashboard-cards">
+
+            <a href="{% url 'dashboardurl' %}" class="card">
+                <div class="card-icon">📊</div>
+                <h2>Dashboard</h2>
+                <p>View your parlour's overall performance and revenue.</p>
+                <span class="card-link">View Dashboard →</span>
+            </a>
+
+
+            <a href="{% url 'addserviceurl' %}" class="card">
+                <div class="card-icon">💇‍♀️</div>
+                <h2>Services</h2>
+                <p>Manage available beauty services and their prices.</p>
+                <span class="card-link">Manage Services →</span>
+            </a>
+
+
+            <a href="{% url 'addexpenseurl' %}" class="card">
+                <div class="card-icon">💰</div>
+                <h2>Expenses</h2>
+                <p>Record and manage your daily parlour expenses.</p>
+                <span class="card-link">Manage Expenses →</span>
+            </a>
+
+
+            <a href="{% url 'servicehistoryurl' %}" class="card">
+                <div class="card-icon">📋</div>
+                <h2>Service History</h2>
+                <p>View previous customer visits and completed services.</p>
+                <span class="card-link">View Service History →</span>
+            </a>
+
+
+            <a href="{% url 'expensehistoryurl' %}" class="card">
+                <div class="card-icon">🧾</div>
+                <h2>Expense History</h2>
+                <p>Track your previous expenses and spending records.</p>
+                <span class="card-link">View Expense History →</span>
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
