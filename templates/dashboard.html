@@ -29,5 +29,6 @@
 {% if top %}<div class="stat"><span>{{ top.service_type }}</span><p>₹{{ top.service_amount }}</p><span>{{ top.coustmer_name }}, {{ top.date|date:"d-m-Y" }}</span></div>
 {% else %}<p>No services in this month. <a href="{% url 'addserviceurl' %}">Add a service</a></p>{% endif %}
 </main>
+<script src="{% static 'js/monthpicker.js' %}"></script>
 </body>
 </html>
